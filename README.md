@@ -10,7 +10,6 @@ book_recommender_project/
 ├── backend.py
 ├── requirements.txt
 ├── README.md
-└── GoodReads_100k_books.csv   # dataset (download separately)
 ```
 
 ## 1. Dataset
