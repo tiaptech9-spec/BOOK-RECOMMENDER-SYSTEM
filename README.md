@@ -1,74 +1,197 @@
 # Book Recommendation System
 
-A content-based book recommendation system built from the `books_recommender.ipynb` notebook using Streamlit, TF-IDF, Porter stemming and cosine similarity.
+A content-based book recommendation system built using Python, Streamlit, TF-IDF Vectorization, Porter Stemming, and Cosine Similarity. The application stores and retrieves book data from a Neon PostgreSQL database.
 
-## Project files
+## Project Overview
+
+This project recommends books based on their authors, genres, and descriptions. It uses Natural Language Processing (NLP) and machine learning techniques to find books that are similar to the selected book.
+
+Book data is stored in a Neon PostgreSQL database, and the Streamlit application retrieves the data directly from the database.
+
+## Technologies Used
+
+- Python
+- Streamlit
+- Pandas
+- Scikit-learn
+- NLTK
+- SQLAlchemy
+- PostgreSQL
+- Neon Database
+- TF-IDF Vectorization
+- Porter Stemming
+- Cosine Similarity
+
+## Project Files
 
 ```text
 book_recommender_project/
+│
 ├── app.py
 ├── backend.py
+├── neon.py
 ├── requirements.txt
 ├── README.md
+├── .gitignore
+├── .env
+└── GoodReads_100k_books.csv
 ```
 
-## 1. Dataset
+### File Description
 
-### Download Link
+- **app.py:** Streamlit application interface.
+- **backend.py:** Handles book data processing and recommendation logic.
+- **neon.py:** Uploads the original dataset to the Neon PostgreSQL database.
+- **requirements.txt:** Contains the required Python libraries.
+- **README.md:** Project documentation.
+- **.gitignore:** Prevents sensitive and unnecessary files from being uploaded to GitHub.
+- **.env:** Stores the Neon database connection string.
+- **GoodReads_100k_books.csv:** Original dataset used for the initial database upload.
 
-Download the dataset from Kaggle:
-https://www.kaggle.com/datasets/mdhamani/goodreads-books-100k
+## Dataset
 
-The notebook uses **GoodReads_100k_books.csv**. Download the same dataset used in your notebook and place the CSV file in the project folder, beside `app.py` and `backend.py`.
+The project uses the GoodReads 100K Books dataset.
 
-The CSV must contain these columns:
+The dataset contains information such as:
 
-- `title`
-- `author`
-- `genre`
-- `desc`
+- Book Title
+- Author
+- Genre
+- Description
+- Rating
+- Reviews
 
+For recommendations, the system uses four main columns:
 
-## 2. Create and activate a virtual environment
+- Title
+- Author
+- Genre
+- Description
 
-### Windows PowerShell
+The original CSV dataset is only required for the initial upload to Neon. The application retrieves book data directly from the Neon database.
 
-```powershell
-python -m venv web
-web\Scripts\Activate.ps1
+## Database Setup (Neon PostgreSQL)
+
+This project uses Neon PostgreSQL as its cloud database.
+
+### Steps to Connect Neon
+
+1. Create an account on [Neon](https://neon.tech/).
+2. Create a new PostgreSQL project.
+3. Copy the database connection string.
+4. Create a `.env` file in the project folder.
+5. Add the connection string:
+
+```env
+DATABASE_URL="your_neon_database_connection_string"
 ```
 
-If PowerShell blocks activation, you can run the commands below using the Python executable inside `.venv`, or adjust the execution policy for your user.
+**Important:** Never share your database connection string or upload your `.env` file to GitHub.
 
-## 3. Install dependencies
+### Upload Dataset to Neon
 
-```powershell
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+Run the following command to upload the dataset:
+
+```bash
+python neon.py
 ```
 
-## 4. Run the application
+The dataset will be stored in a PostgreSQL table named `books`.
 
-Make sure the terminal is opened in the project folder, then run:
+This upload is required only once unless you want to upload the dataset again.
 
-```powershell
-streamlit run app.py
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-Streamlit will show a local URL in the terminal. Open that URL in your browser.
+### 2. Open the Project Folder
 
-## How it works
+```bash
+cd BOOK-RECOMMENDATION-SYSTEM
+```
 
-1. The dataset is loaded with pandas.
-2. Rows without a title or author are removed; missing genre and description values are filled with empty text.
-3. Author, genre and description are combined into a single `tags` field.
-4. Text is converted to lowercase and whitespace is trimmed.
-5. Porter stemming reduces words to their word stems.
-6. `TfidfVectorizer` converts the text into numerical TF-IDF vectors (maximum 5,000 features; English stop words are removed).
-7. Cosine similarity compares the selected book with the other books.
-8. The app displays the five highest-ranked similar books, excluding the selected book itself.
+### 3. Create a Virtual Environment
 
-## Notes
+```bash
+python -m venv venv
+```
 
-- This is a **content-based** recommender. It uses book metadata and descriptions, not user ratings or collaborative filtering.
-- The notebook intentionally drops the `rating` column for this content based recommendation approach.
+### 4. Activate the Virtual Environment
+
+For Windows PowerShell:
+
+```bash
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Install Required Libraries
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 6. Configure Environment Variables
+
+Create a `.env` file and add your Neon database connection string:
+
+```env
+DATABASE_URL="your_neon_database_connection_string"
+```
+
+### 7. Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your web browser.
+
+## Recommendation System Workflow
+
+1. Book data is retrieved from the Neon PostgreSQL database.
+2. The system selects the title, author, genre, and description columns.
+3. Missing values are handled.
+4. Author, genre, and description are combined into a single tags column.
+5. Text is converted to lowercase.
+6. Porter Stemming reduces words to their root forms.
+7. TF-IDF Vectorization converts text into numerical vectors.
+8. Cosine Similarity calculates the similarity between books.
+9. The system returns the five most similar books.
+
+## Recommendation Algorithm
+
+### TF-IDF Vectorization
+
+TF-IDF (Term Frequency-Inverse Document Frequency) converts text into numerical values based on the importance of words.
+
+### Porter Stemming
+
+Porter Stemming reduces words to their root forms to improve text processing.
+
+### Cosine Similarity
+
+Cosine Similarity measures how similar two book vectors are. Books with higher similarity scores are considered more relevant.
+
+## Features
+
+- Content-based book recommendations.
+- Neon PostgreSQL cloud database integration.
+- Search and select books through Streamlit.
+- NLP-based text processing.
+- TF-IDF feature extraction.
+- Cosine Similarity-based recommendations.
+- Recommends five similar books.
+
+## Security
+
+The `.env` file contains sensitive database credentials and must not be uploaded to GitHub.
+
+The `.gitignore` file excludes environment files and unnecessary Python files.
+
+## Author
+
+Book Recommendation System Project
