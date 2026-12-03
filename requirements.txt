@@ -3,3 +3,11 @@ numpy
 scikit-learn
 nltk
 streamlit
+pandas
+numpy
+scikit-learn
+nltk
+streamlit
+sqlalchemy
+psycopg[binary]
+python-dotenv
